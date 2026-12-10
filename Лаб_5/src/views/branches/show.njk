@@ -1,0 +1,47 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/">Головна</a><span>/</span><a href="/branches">Філії</a><span>/</span>{{ branch.Name }}
+    </div>
+    <span class="eyebrow">{{ branch.City }}</span>
+    <h1>{{ branch.Name }}</h1>
+    <p class="lead">{{ branch.Description }}</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 34px;">
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <div class="section-head" style="margin-bottom:16px;">
+          <h2 style="font-size:24px;">Доступні книги</h2>
+          <span class="small muted">{{ books | length }} варіантів</span>
+        </div>
+        <div class="card-grid two">
+          {% for book in books %}
+            {% include "partials/book-card.njk" %}
+          {% else %}
+            <div class="empty" style="grid-column: 1 / -1;">У цій філії тимчасово немає доступних книг.</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <aside class="panel sticky">
+        <h2 style="font-size:21px;">Про філію</h2>
+        <dl class="detail-list" style="grid-template-columns:1fr;">
+          <div><dt>Місто</dt><dd>{{ branch.City }}</dd></div>
+          <div><dt>Адреса</dt><dd>{{ branch.Address }}</dd></div>
+          <div><dt>Телефон</dt><dd>{{ branch.Phone or '—' }}</dd></div>
+          <div><dt>Години роботи</dt><dd>Пн–Сб, 09:00–19:00</dd></div>
+        </dl>
+        <div class="divider"></div>
+        <p class="small muted">У вартість входять доступ до читальної зали та консультація бібліотекаря. Видачу підтверджує бібліотекар філії.</p>
+        <a class="btn btn-primary btn-block" href="/books?branch={{ branch.BranchID }}">Видати тут</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

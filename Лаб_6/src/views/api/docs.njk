@@ -1,0 +1,111 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> API</div>
+    <span class="eyebrow">REST API v1</span>
+    <h1>BookNest API</h1>
+    <p class="lead">JSON-інтерфейс для читання та керування бібліотечними даними. Авторизація — Bearer JWT.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 30px;">
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <div class="panel">
+          <h2>Авторизація</h2>
+          <p>Отримайте токен на <code>POST /api/v1/auth/login</code> та додавайте його до захищених запитів:</p>
+          <pre class="code-block">curl -X POST http://localhost:3000/api/v1/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"email":"admin@booknest.ua","password":"admin123"}'
+
+# Відповідь
+{
+  "token": "eyJhbGciOi...",
+  "tokenType": "Bearer",
+  "expiresIn": "8h",
+  "user": { "UserID": 1, "Role": "admin", ... }
+}</pre>
+          <p>Далі:</p>
+          <pre class="code-block">curl http://localhost:3000/api/v1/loans \
+  -H "Authorization: Bearer $TOKEN"</pre>
+        </div>
+
+        <div class="panel">
+          <h2>Ресурси</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead>
+                <tr><th>Колекція</th><th>Читання</th><th>Запис</th><th>Фільтри</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/api/v1/branches</code></td><td>Публічно</td><td>admin</td><td><code>q</code></td></tr>
+                <tr><td><code>/api/v1/genres</code></td><td>Публічно</td><td>admin</td><td><code>q</code></td></tr>
+                <tr><td><code>/api/v1/tags</code></td><td>Публічно</td><td>admin</td><td><code>q</code></td></tr>
+                <tr><td><code>/api/v1/books</code></td><td>Публічно (доступні)</td><td>admin, librarian (своя філія)</td><td><code>q, branch, genre, minCopies, page, limit</code></td></tr>
+                <tr><td><code>/api/v1/users</code></td><td>admin</td><td>admin</td><td><code>q, role, page, limit</code></td></tr>
+                <tr><td><code>/api/v1/loans</code></td><td>admin, librarian (своя філія), reader (свої)</td><td>усі авторизовані</td><td><code>status, book, user, from, to, page, limit</code></td></tr>
+                <tr><td><code>/api/v1/fines</code></td><td>admin, librarian (своя філія)</td><td>admin</td><td><code>status, method, page, limit</code></td></tr>
+                <tr><td><code>/api/v1/reviews</code></td><td>Публічно</td><td>авторизовані (власні)</td><td><code>book, user, page, limit</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Приклади</h2>
+          <h3>Оформити видачу</h3>
+          <pre class="code-block">POST /api/v1/loans
+Authorization: Bearer $TOKEN
+Content-Type: application/json
+
+{
+  "BookID": 2,
+  "LoanDate": "2026-12-22T10:00",
+  "DueDate": "2026-12-29T10:00",
+  "Comment": "Для підготовки до семінару"
+}</pre>
+          <p class="small muted">Читачеві не потрібно передавати <code>UserID</code> — сервер підставить його з токена, статус буде <code>pending</code>, а вартість розраховано за кількістю днів і ціною книги.</p>
+
+          <h3>Скасувати видачу</h3>
+          <pre class="code-block">PATCH /api/v1/loans/8/cancel
+Authorization: Bearer $TOKEN</pre>
+
+          <h3>Оновити книгу</h3>
+          <pre class="code-block">PUT /api/v1/books/2
+Authorization: Bearer $TOKEN
+Content-Type: application/json
+
+{
+  "Title": "Місто",
+  "BranchID": 1,
+  "GenreID": 1,
+  "Copies": 6,
+  "PricePerDay": 12,
+  "Shelf": "A-2",
+  "Status": "available"
+}</pre>
+        </div>
+      </div>
+
+      <aside class="panel sticky">
+        <h2 style="font-size:21px;">Коди відповідей</h2>
+        <dl class="detail-list" style="grid-template-columns:1fr;">
+          <div><dt>200</dt><dd>Успішний запит</dd></div>
+          <div><dt>201</dt><dd>Запис створено</dd></div>
+          <div><dt>204</dt><dd>Запис видалено</dd></div>
+          <div><dt>401</dt><dd>Немає або прострочений токен</dd></div>
+          <div><dt>403</dt><dd>Недостатньо прав</dd></div>
+          <div><dt>404</dt><dd>Ресурс не знайдено</dd></div>
+          <div><dt>409</dt><dd>Конфлікт даних або зв’язків</dd></div>
+          <div><dt>422</dt><dd>Помилка валідації</dd></div>
+        </dl>
+        <div class="divider"></div>
+        <p class="small muted mb-0">Колекції повертають об’єкт <code>{ data, meta }</code>, де <code>meta</code> містить <code>page</code>, <code>limit</code>, <code>total</code>, <code>pages</code>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

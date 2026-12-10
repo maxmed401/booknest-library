@@ -1,0 +1,66 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> Книги</div>
+    <span class="eyebrow">Каталог</span>
+    <h1>Книги</h1>
+    <p class="lead">Знайдіть книгу для навчання, роботи чи дозвілля: від класики до науково-популярних видань.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 30px;">
+  <div class="container">
+    <form class="filter-bar" method="get" action="/books">
+      <div class="field">
+        <label for="q">Пошук</label>
+        <input type="text" id="q" name="q" value="{{ filters.q }}" placeholder="Наприклад, «Дюна»">
+      </div>
+      <div class="field">
+        <label for="branch">Філія</label>
+        <select id="branch" name="branch">
+          <option value="">Усі філії</option>
+          {% for branch in branches %}
+            <option value="{{ branch.BranchID }}" {{ 'selected' if filters.branch == (branch.BranchID | string) else '' }}>{{ branch.Name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="genre">Жанр</label>
+        <select id="genre" name="genre">
+          <option value="">Усі жанри</option>
+          {% for genre in genres %}
+            <option value="{{ genre.GenreID }}" {{ 'selected' if filters.genre == (genre.GenreID | string) else '' }}>{{ genre.GenreName }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="copies">Примірників від</label>
+        <input type="number" id="copies" name="copies" min="1" value="{{ filters.copies }}" placeholder="1">
+      </div>
+      <div class="field">
+        <button class="btn btn-primary" type="submit">Показати</button>
+      </div>
+    </form>
+
+    <div class="row between mb-2">
+      <span class="small muted">Знайдено: {{ books | length }}</span>
+      {% if filters.q or filters.branch or filters.genre or filters.copies %}
+        <a class="small" href="/books">Скинути фільтри</a>
+      {% endif %}
+    </div>
+
+    <div class="card-grid">
+      {% for book in books %}
+        {% include "partials/book-card.njk" %}
+      {% else %}
+        <div class="empty" style="grid-column: 1 / -1;">
+          <h3>Нічого не знайдено</h3>
+          <p class="mb-0">Спробуйте змінити фільтри або <a href="/books">скинути їх</a>.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

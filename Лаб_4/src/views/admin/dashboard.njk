@@ -1,0 +1,82 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> Адміністрування</div>
+    <span class="eyebrow">Робоча область</span>
+    <h1>Панель керування</h1>
+    <p class="lead">Керуйте довідниками, книгами, видачами та користувачами BookNest.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 30px;">
+  <div class="container">
+    <div class="dash-grid">
+      <div class="dash-card">
+        <strong>{{ stats.branches }}</strong>
+        <span>філій</span>
+      </div>
+      <div class="dash-card">
+        <strong>{{ stats.books }}</strong>
+        <span>книг у фонді</span>
+      </div>
+      <div class="dash-card">
+        <strong>{{ stats.readers }}</strong>
+        <span>читачів</span>
+      </div>
+      <div class="dash-card">
+        <strong>{{ stats.pendingLoans }}</strong>
+        <span>видач очікують</span>
+      </div>
+    </div>
+
+    <div class="panel mb-2">
+      <div class="row between">
+        <div>
+          <span class="eyebrow">Довідники</span>
+          <h2 style="font-size:22px; margin-bottom:4px;">Керування даними</h2>
+        </div>
+        <span class="badge badge-available">Сплачено штрафів: {{ stats.paidTotal | money }}</span>
+      </div>
+
+      <div class="dash-links mt-2">
+        {% for resource in resourceList %}
+          <a class="dash-link" href="/admin/{{ resource.key }}">
+            {{ resource.title }}
+            <span>{{ counts[resource.key] }} →</span>
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row between mb-2">
+        <h2 style="font-size:22px; margin:0;">Останні видачі</h2>
+        <a class="btn btn-secondary btn-sm" href="/admin/loans">Усі видачі</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr><th>№</th><th>Читач</th><th>Книга</th><th>Дата видачі</th><th>Вартість</th><th>Статус</th></tr>
+          </thead>
+          <tbody>
+            {% for loan in recentLoans %}
+              <tr>
+                <td class="num">#{{ loan.LoanID }}</td>
+                <td>{{ loan.User.FullName if loan.User else '—' }}</td>
+                <td>{{ loan.Book.Title if loan.Book else '—' }}</td>
+                <td class="num">{{ loan.LoanDate | datetime }}</td>
+                <td class="num">{{ loan.RentalFee | money }}</td>
+                <td><span class="badge badge-{{ loan.Status }}">{{ loan.Status | statusLabel }}</span></td>
+              </tr>
+            {% else %}
+              <tr><td colspan="6" class="empty">Видач ще немає.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

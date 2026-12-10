@@ -1,0 +1,26 @@
+<article class="card">
+  <div class="card-top">
+    <div>
+      <div class="eyebrow" style="margin-bottom:6px;">{{ book.Genre.GenreName if book.Genre else 'Книга' }}</div>
+      <h3><a href="/books/{{ book.BookID }}">{{ book.Title }}</a></h3>
+    </div>
+    <div class="price">{{ book.PricePerDay | money }}<small>/день</small></div>
+  </div>
+
+  <div class="meta">
+    <span>{{ book.Branch.City if book.Branch else '' }}{% if book.Branch %} · {{ book.Branch.Name }}{% endif %}</span>
+    <span>{{ book.Copies }} прим.</span>
+  </div>
+
+  <p class="desc">{{ book.Annotation | truncate(105) }}</p>
+
+  <div class="chips">
+    {% for tag in book.Tags or [] %}
+      {% if loop.index <= 3 %}<span class="chip">{{ tag.TagName }}</span>{% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="card-actions">
+    <a class="btn btn-secondary btn-sm" href="/books/{{ book.BookID }}">Детальніше</a>
+  </div>
+</article>

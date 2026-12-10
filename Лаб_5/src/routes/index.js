@@ -1,0 +1,31 @@
+import { Router } from 'express';
+import * as homeController from '../controllers/homeController.js';
+import * as branchController from '../controllers/branchController.js';
+import * as bookController from '../controllers/bookController.js';
+import * as loanController from '../controllers/loanController.js';
+import * as authController from '../controllers/authController.js';
+import { ensureAuthenticated, requireRole } from '../middleware/auth.js';
+import adminRouter from './admin.js';
+
+const router = Router();
+
+router.get('/', homeController.index);
+
+router.get('/branches', branchController.index);
+router.get('/branches/:id', branchController.show);
+
+router.get('/books', bookController.index);
+router.get('/books/:id', bookController.show);
+
+router.get('/login', authController.loginForm);
+router.post('/login', authController.login);
+router.get('/register', authController.registerForm);
+router.post('/register', authController.register);
+router.post('/logout', authController.logout);
+router.get('/profile', ensureAuthenticated, authController.profile);
+
+router.get('/loans', ensureAuthenticated, loanController.index);
+
+router.use('/admin', ensureAuthenticated, requireRole('admin', 'librarian'), adminRouter);
+
+export default router;

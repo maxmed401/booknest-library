@@ -1,0 +1,95 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="/">Головна</a><span>/</span><a href="/books">Книги</a><span>/</span>{{ book.Title }}
+    </div>
+    <div class="row between" style="align-items:flex-start;">
+      <div>
+        <span class="eyebrow">{{ book.Genre.GenreName if book.Genre else 'Книга' }}</span>
+        <h1>{{ book.Title }}</h1>
+        <p class="muted mb-0">{{ book.Branch.Name }} · {{ book.Branch.City }} · {{ book.Branch.Address }}</p>
+      </div>
+      <span class="badge badge-{{ book.Status }}">{{ book.Status | statusLabel }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 30px;">
+  <div class="container">
+    <div class="detail-grid">
+      <div>
+        <div class="panel">
+          <h2>Про книгу</h2>
+          <p>{{ book.Annotation or 'Анотацію буде додано найближчим часом.' }}</p>
+
+          <dl class="detail-list">
+            <div><dt>Жанр</dt><dd>{{ book.Genre.GenreName if book.Genre else '—' }}</dd></div>
+            <div><dt>Примірників</dt><dd>{{ book.Copies }}</dd></div>
+            <div><dt>Вартість</dt><dd>{{ book.PricePerDay | money }} / день</dd></div>
+            <div><dt>Полиця</dt><dd>{{ book.Shelf or '—' }}</dd></div>
+            <div><dt>Філія</dt><dd>{{ book.Branch.Name }}</dd></div>
+          </dl>
+
+          <h3>Теги</h3>
+          <div class="chips">
+            {% for tag in book.Tags or [] %}
+              <span class="chip">{{ tag.TagName }}</span>
+            {% else %}
+              <span class="small muted">Теги не вказані.</span>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="row between">
+            <h2>Рецензії</h2>
+            {% if rating %}
+              <div class="rating-summary">
+                <strong>{{ rating }}</strong>
+                <div>
+                  <div class="stars">{{ rating | stars }}</div>
+                  <div class="small muted">{{ reviews | length }} рецензій</div>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          {% for review in reviews %}
+            <div class="review">
+              <div class="review-head">
+                <b>{{ review.User.FullName if review.User else 'Читач' }}</b>
+                <span class="small muted">{{ review.CreatedAt | date }}</span>
+              </div>
+              <div class="stars small">{{ review.Rating | stars }}</div>
+              <p>{{ review.Comment }}</p>
+            </div>
+          {% else %}
+            <p class="muted small mb-0">Ще немає рецензій про цю книгу.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <aside class="panel sticky">
+        <span class="eyebrow">Видача книги</span>
+        <div class="price-box">
+          <strong>{{ book.PricePerDay | money }}</strong>
+          <span>/ день</span>
+        </div>
+        <p class="small muted">Мінімальний строк видачі — 1 день. Вартість розраховується автоматично під час оформлення.</p>
+        <div class="divider"></div>
+        <dl class="detail-list" style="grid-template-columns:1fr;">
+          <div><dt>Статус</dt><dd>{{ book.Status | statusLabel }}</dd></div>
+          <div><dt>Примірників</dt><dd>{{ book.Copies }}</dd></div>
+          <div><dt>Полиця</dt><dd>{{ book.Shelf or '—' }}</dd></div>
+          <div><dt>Філія</dt><dd>{{ book.Branch.City }}</dd></div>
+        </dl>
+        <a class="btn btn-primary btn-block mt-2" href="/loans">Переглянути видачі</a>
+        <p class="small muted mt-2 mb-0">Щоб видати книгу, увійдіть у систему або зверніться до бібліотекаря філії.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

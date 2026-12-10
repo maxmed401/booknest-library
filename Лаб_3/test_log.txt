@@ -1,0 +1,32 @@
+BookNest — журнал перевірки лабораторної роботи 3
+Студент: Кулинич Дмитро Андрійович, група КН-2528Б
+Стек: Node.js + Express + Sequelize + MySQL/MariaDB + Nunjucks
+Дата перевірки: 2026-12-10 15:45:44
+Адреса: http://localhost:3000
+
+Перевірка                                                  HTTP   Результат
+------------------------------------------------------------------------------------------
+GET / (головна)                                            200    OK
+GET /books (каталог)                                       200    OK
+GET /books?genre=3&branch=2 (фільтри)                      200    OK
+GET /books/2 (картка книги)                                200    OK
+GET /branches (філії)                                      200    OK
+GET /branches/1 (деталі філії)                             200    OK
+GET /loans (видачі)                                        200    OK
+GET /loans?status=completed                                200    OK
+GET /books/999 (404)                                       404    OK
+GET /admin (панель)                                        200    OK
+GET /admin/books (CRUD-список)                             200    OK
+GET /admin/genres                                          200    OK
+GET /admin/tags                                            200    OK
+GET /admin/loans                                           200    OK
+GET /admin/books/new (форма)                               200    OK
+POST /admin/genres (порожня назва → 422)                   422    OK
+
+Усього перевірок: 16, успішних: 16, помилок: 0
+
+Фрагмент виводу сервера:
+Сервер успішно запущено
+Адреса: http://localhost:3000
+
+ВИСНОВОК: усі перевірки пройдено.

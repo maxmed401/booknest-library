@@ -1,0 +1,36 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <span class="eyebrow">Вхід до системи</span>
+    <h1>З поверненням</h1>
+    <p class="lead">Увійдіть, щоб керувати видачами книг і своїм профілем.</p>
+
+    <form method="post" action="/login" novalidate>
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ email }}" placeholder="you@example.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password">
+      </div>
+
+      <button class="btn btn-primary btn-block" type="submit">Увійти</button>
+    </form>
+
+    <div class="demo-accounts">
+      <b>Тестові облікові записи</b>
+      Адміністратор: <code>admin@booknest.ua</code> / <code>admin123</code><br>
+      Бібліотекар: <code>librarian@booknest.ua</code> / <code>librarian123</code><br>
+      Читач: <code>reader@booknest.ua</code> / <code>reader123</code>
+    </div>
+
+    <p class="auth-alt">Немає облікового запису? <a href="/register">Зареєструватися</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> Мій профіль</div>
+    <span class="eyebrow">Особистий кабінет</span>
+    <h1>{{ currentUser.FullName }}</h1>
+    <p class="lead">Ваш обліковий запис і видачі книг.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 28px;">
+  <div class="container">
+    <div class="detail-grid">
+      <div class="panel">
+        <div class="row between mb-2">
+          <h2 style="font-size:22px; margin:0;">Мої видачі</h2>
+          <span class="badge badge-role">{{ currentUser.Role | statusLabel }}</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data">
+            <thead>
+              <tr><th>№</th><th>Книга</th><th>Дата видачі</th><th>Дата повернення</th><th>Вартість</th><th>Статус</th></tr>
+            </thead>
+            <tbody>
+              {% for loan in loans %}
+                <tr>
+                  <td class="num">#{{ loan.LoanID }}</td>
+                  <td>
+                    {{ loan.Book.Title if loan.Book else '—' }}
+                    <div class="small muted">{{ loan.Book.Branch.Name if loan.Book and loan.Book.Branch else '' }}</div>
+                  </td>
+                  <td class="num">{{ loan.LoanDate | datetime }}</td>
+                  <td class="num">{{ loan.DueDate | datetime }}</td>
+                  <td class="num">{{ loan.RentalFee | money }}</td>
+                  <td><span class="badge badge-{{ loan.Status }}">{{ loan.Status | statusLabel }}</span></td>
+                </tr>
+              {% else %}
+                <tr><td colspan="6" class="empty">У вас ще немає видач книг.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="panel sticky">
+        <h2 style="font-size:21px;">Дані акаунта</h2>
+        <dl class="detail-list" style="grid-template-columns:1fr;">
+          <div><dt>ПІБ</dt><dd>{{ currentUser.FullName }}</dd></div>
+          <div><dt>Email</dt><dd>{{ currentUser.Email }}</dd></div>
+          <div><dt>Телефон</dt><dd>{{ currentUser.Phone or '—' }}</dd></div>
+          <div><dt>Роль</dt><dd>{{ currentUser.Role | statusLabel }}</dd></div>
+          {% if currentUser.LibrarianBranch %}
+            <div><dt>Філія</dt><dd>{{ currentUser.LibrarianBranch.Name }}</dd></div>
+          {% endif %}
+        </dl>
+        <div class="divider"></div>
+        <a class="btn btn-primary btn-block" href="/books">Видати книгу</a>
+        <a class="btn btn-secondary btn-block mt-1" href="/loans">Усі мої видачі</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

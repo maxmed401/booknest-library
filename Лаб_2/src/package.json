@@ -1,0 +1,21 @@
+{
+  "name": "booknest-lab2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BookNest — лабораторна робота 2: контролери та представлення (Nunjucks)",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.3.0",
+    "mysql2": "^3.11.5",
+    "sequelize": "^6.37.5",
+    "nunjucks": "^3.2.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

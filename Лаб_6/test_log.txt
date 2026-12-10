@@ -1,0 +1,57 @@
+BookNest — журнал перевірки лабораторної роботи 6
+Студент: Кулинич Дмитро Андрійович, група КН-2528Б
+Стек: Node.js + Express + Sequelize + MySQL/MariaDB + Nunjucks
+Дата перевірки: 2026-12-10 15:46:41
+Адреса: http://localhost:3000
+
+Перевірка                                                  HTTP   Результат
+------------------------------------------------------------------------------------------
+GET / (головна)                                            200    OK
+GET /books (каталог)                                       200    OK
+GET /books?genre=3&branch=2 (фільтри)                      200    OK
+GET /books/2 (картка книги)                                200    OK
+GET /branches (філії)                                      200    OK
+GET /branches/1 (деталі філії)                             200    OK
+GET /books/999 (404)                                       404    OK
+GET /login                                                 200    OK
+POST /login admin123                                       200    OK
+GET /loans (видачі, після входу)                           200    OK
+GET /loans?status=completed                                200    OK
+GET /admin (панель)                                        200    OK
+GET /admin/books (CRUD-список)                             200    OK
+GET /admin/genres                                          200    OK
+GET /admin/tags                                            200    OK
+GET /admin/loans                                           200    OK
+GET /admin/books/new (форма)                               200    OK
+POST /admin/genres (порожня назва → 422)                   422    OK
+GET /profile адміністратора                                200    OK
+POST /logout                                               200    OK
+POST /login reader123                                      200    OK
+GET /admin reader → 403                                    403    OK
+POST /login librarian123                                   200    OK
+GET /admin бібліотекар (своя філія)                        200    OK
+GET /admin/books бібліотекар (лише своя філія)             200    OK
+GET /admin/branches бібліотекар → 403                      403    OK
+GET /admin/loans бібліотекар                               200    OK
+GET /admin/fines бібліотекар → 403 (лише admin)            403    OK
+GET /api (документація)                                    200    OK
+GET /api/v1/health                                         200    OK
+GET /api/v1/branches (total=2)                             200    OK
+GET /api/v1/genres (total=6)                               200    OK
+GET /api/v1/tags (total=6)                                 200    OK
+GET /api/v1/books?genre=3 (2 доступні)                     200    OK
+POST /api/v1/auth/login (JWT)                              200    OK
+GET /api/v1/loans (7 видач, JWT)                           200    OK
+GET /api/v1/fines (5 штрафів, JWT)                         200    OK
+GET /api/v1/users (5, без PasswordHash)                    200    OK
+GET /api/v1/loans без токена → 401                         401    OK
+
+Усього перевірок: 39, успішних: 39, помилок: 0
+
+Фрагмент виводу сервера:
+Сервер успішно запущено
+Адреса: http://localhost:3000
+(node:16052) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ВИСНОВОК: усі перевірки пройдено.

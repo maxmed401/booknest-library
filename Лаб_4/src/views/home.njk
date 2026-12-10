@@ -1,0 +1,122 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Бібліотека у Києві та Львові</span>
+      <h1>Книга, яка <em>знаходить</em> читача</h1>
+      <p class="lead">Обирайте книги у каталозі, оформлюйте видачу на кілька днів і повертайте вчасно. Без черг, паперових формулярів і зайвих погоджень.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/books">Знайти книгу</a>
+        <a class="btn btn-secondary" href="/branches">Переглянути філії</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>{{ stats.branches }}</strong>
+          <span>філії у двох містах</span>
+        </div>
+        <div class="stat">
+          <strong>{{ stats.available }}</strong>
+          <span>доступних книг</span>
+        </div>
+        <div class="stat">
+          <strong>{{ stats.reviews }}</strong>
+          <span>рецензій читачів</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card">
+        <h3>Найближчі доступні книги</h3>
+        <p>Оновлюється в реальному часі</p>
+        <div class="mini-list">
+          {% for book in featured %}
+            <a class="mini-item" href="/books/{{ book.BookID }}" style="color:#fff;">
+              <div>
+                <b>{{ book.Title }}</b><br>
+                <span>{{ book.Branch.City }} · {{ book.Copies }} прим.</span>
+              </div>
+              <b>{{ book.PricePerDay | money }}</b>
+            </a>
+          {% else %}
+            <div class="mini-item">Наразі всі книги видані</div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Книги</span>
+        <h2>Оберіть жанр і книгу</h2>
+        <p>Від класики української прози до сучасної фантастики та науково-популярних видань.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="/books">Усі книги</a>
+    </div>
+
+    <div class="card-grid">
+      {% for book in featured %}
+        {% include "partials/book-card.njk" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 10px;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Філії</span>
+        <h2>Два міста — один фонд</h2>
+        <p>Обирайте книгу у філії поруч із домом або навчальним корпусом.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm" href="/branches">Усі філії</a>
+    </div>
+
+    <div class="card-grid two">
+      {% for branch in branches %}
+        <article class="card location-card">
+          <div class="location-cover">{{ branch.City }}</div>
+          <div class="location-body">
+            <h3><a href="/branches/{{ branch.BranchID }}">{{ branch.Name }}</a></h3>
+            <p>{{ branch.Address }}</p>
+            <div class="row between">
+              <span class="small muted">{{ branch.Phone }}</span>
+              <a class="btn btn-secondary btn-sm" href="/branches/{{ branch.BranchID }}">Детальніше</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 10px;">
+  <div class="container">
+    <div class="form-card" style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items:start;">
+      <div>
+        <span class="eyebrow">01</span>
+        <h3>Оберіть книгу</h3>
+        <p class="muted small mb-0">Фільтруйте за філією, жанром і кількістю примірників.</p>
+      </div>
+      <div>
+        <span class="eyebrow">02</span>
+        <h3>Оформіть видачу</h3>
+        <p class="muted small mb-0">Вкажіть дату видачі й повернення — система порахує вартість.</p>
+      </div>
+      <div>
+        <span class="eyebrow">03</span>
+        <h3>Читайте</h3>
+        <p class="muted small mb-0">Поверніть книгу вчасно. Консультація бібліотекаря вже включена.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

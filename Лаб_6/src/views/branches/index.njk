@@ -1,0 +1,44 @@
+{% extends "layout.njk" %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Головна</a><span>/</span> Філії</div>
+    <span class="eyebrow">Бібліотека</span>
+    <h1>Наші філії</h1>
+    <p class="lead">Дві філії з різним ритмом: діловий Поділ у Києві та центральний Львів.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 34px;">
+  <div class="container">
+    <div class="card-grid two">
+      {% for branch in branches %}
+        <article class="card location-card">
+          <div class="location-cover" style="height:140px;">{{ branch.City }}</div>
+          <div class="location-body">
+            <div class="row between" style="align-items:flex-start;">
+              <div>
+                <h3><a href="/branches/{{ branch.BranchID }}">{{ branch.Name }}</a></h3>
+                <p>{{ branch.Address }}</p>
+              </div>
+              <span class="badge badge-available">Працює</span>
+            </div>
+            <p>{{ branch.Description }}</p>
+            <div class="chips mb-2">
+              <span class="chip">{{ branch.BookCount }} доступних книг</span>
+              {% if branch.MinPrice > 0 %}<span class="chip">від {{ branch.MinPrice | money }}/день</span>{% endif %}
+            </div>
+            <div class="row between">
+              <span class="small muted">{{ branch.Phone }}</span>
+              <a class="btn btn-secondary btn-sm" href="/branches/{{ branch.BranchID }}">Відкрити філію</a>
+            </div>
+          </div>
+        </article>
+      {% else %}
+        <div class="empty">Філій поки немає.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
