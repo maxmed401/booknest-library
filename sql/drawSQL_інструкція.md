@@ -8,6 +8,7 @@ drawSQL будує діаграму з SQL-дампу. Для нього під�
 | Файл | Призначення |
 |---|---|
 | `BookNest_schema_drawsql.sql` | структура БД BookNest, 9 таблиць — **для drawSQL** |
+| `Бібліотека_каталог_drawsql.sql` | схема за темою «Бібліотека — каталог» (8 таблиць, M:N автори/жанри) — **для drawSQL** |
 | `BookNest_full.sql` | повний дамп із даними — для phpMyAdmin/MySQL |
 | `PHP_library_schema_drawsql.sql` | схема PHP-проєкту «Бібліотека», 6 таблиць — для drawSQL |
 
