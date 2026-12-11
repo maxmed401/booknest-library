@@ -1,5 +1,4 @@
--- BookNest — структура БД для drawSQL (MySQL/MariaDB)
-SET FOREIGN_KEY_CHECKS=0;
+﻿-- BookNest — структура БД для drawSQL (MySQL/MariaDB)
 
 CREATE TABLE `book_tags` (
   `BookID` int(11) NOT NULL,
@@ -119,4 +118,3 @@ CREATE TABLE `users` (
   CONSTRAINT `fk_users_branch` FOREIGN KEY (`BranchID`) REFERENCES `branches` (`BranchID`) ON DELETE SET NULL
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-SET FOREIGN_KEY_CHECKS=1;
